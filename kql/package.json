@@ -1,0 +1,10 @@
+{
+  "name": "hunt-agent-kql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs Microsoft's Kusto.Language parser for hunt-agent's query check",
+  "license": "MIT",
+  "dependencies": {
+    "@kusto/language-service-next": "12.4.1"
+  }
+}

@@ -1,0 +1,15 @@
+# Mon-Fri 09:52. Persistent: a brief missed because the server was off fires
+# once, as soon as the user manager is back up (the run skips itself if today's
+# brief already went out).
+
+[Unit]
+Description=Hunt Agent daily brief, weekdays 09:52
+Documentation=file:%h/projects/hunt-agent/docs/OPERATIONS.md
+
+[Timer]
+OnCalendar=Mon..Fri 09:52
+Persistent=true
+Unit=huntagent-daily.service
+
+[Install]
+WantedBy=timers.target

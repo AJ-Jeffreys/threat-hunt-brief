@@ -1,0 +1,12 @@
+{
+  "_comment": "Defender XDR Advanced Hunting tables, from learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables (page dated 2026-10-28). 'focus' = the analyst's hunting lanes; 'other' = valid but rarely the right first stop. A hypothesis naming a table in neither list is flagged in the email. AADSignInEventsBeta and AADSpnSignInEventsBeta were taken out on 2026-12-28: Microsoft deprecated them on 2026-10-19 in favour of the EntraId tables (see DEPRECATED_TABLES in huntagent/grounding.py).",
+  "focus": {
+    "Endpoint (MDE)": ["DeviceProcessEvents", "DeviceNetworkEvents", "DeviceFileEvents", "DeviceRegistryEvents", "DeviceImageLoadEvents", "DeviceEvents", "DeviceLogonEvents", "DeviceFileCertificateInfo", "DeviceInfo", "DeviceNetworkInfo", "DeviceTvmSoftwareVulnerabilities", "DeviceTvmSoftwareInventory", "DeviceTvmBrowserExtensions"],
+    "Email & Collaboration (MDO)": ["EmailEvents", "EmailAttachmentInfo", "EmailUrlInfo", "EmailPostDeliveryEvents", "UrlClickEvents", "MessageEvents", "MessageUrlInfo", "MessagePostDeliveryEvents", "FileMaliciousContentInfo", "CampaignInfo"],
+    "Identity (Entra ID / MDI)": ["EntraIdSignInEvents", "EntraIdSpnSignInEvents", "IdentityLogonEvents", "IdentityQueryEvents", "IdentityDirectoryEvents", "IdentityInfo", "IdentityAccountInfo", "GraphAPIAuditEvents", "OAuthAppInfo"],
+    "Cloud apps (MDA)": ["CloudAppEvents", "BehaviorInfo", "BehaviorEntities"],
+    "Data (Purview)": ["DataSecurityEvents", "DataSecurityBehaviors"],
+    "Alerts": ["AlertInfo", "AlertEvidence"]
+  },
+  "other": ["AgentsInfo", "CallActivityEvents", "CloudAuditEvents", "CloudDnsEvents", "CloudKeyVaultEvents", "CloudPolicyEnforcementEvents", "CloudProcessEvents", "CloudStorageAggregatedEvents", "DeviceBaselineComplianceAssessment", "DeviceBaselineComplianceAssessmentKB", "DeviceBaselineComplianceProfiles", "DeviceTvmBrowserExtensionsKB", "DeviceTvmCertificateInfo", "DeviceTvmHardwareFirmware", "DeviceTvmInfoGathering", "DeviceTvmInfoGatheringKB", "DeviceTvmSecureConfigurationAssessment", "DeviceTvmSecureConfigurationAssessmentKB", "DeviceTvmSoftwareEvidenceBeta", "DeviceTvmSoftwareVulnerabilitiesKB", "DisruptionAndResponseEvents", "ExposureGraphEdges", "ExposureGraphNodes", "IdentityEvents", "MessageContents"]
+}

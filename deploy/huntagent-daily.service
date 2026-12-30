@@ -1,0 +1,16 @@
+# Hunt Agent daily brief — started by huntagent-daily.timer (or by hand:
+# `systemctl --user start huntagent-daily.service`).
+
+[Unit]
+Description=Hunt Agent daily brief (collect intel, Claude analysis, email)
+Documentation=file:%h/projects/hunt-agent/docs/OPERATIONS.md
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/hunt-agent
+Environment=PYTHONUTF8=1
+ExecStart=%h/projects/hunt-agent/cron_daily.sh
+# cron_daily.sh waits up to 5 min for the network and kills a run at 45 min; this is the backstop
+TimeoutStartSec=55min
+# the run removes its own Kusto emulator container (huntagent/kusto.py); this covers a run that was killed
+ExecStopPost=-/bin/sh -c 'docker rm -f huntagent-kusto-daily >/dev/null 2>&1'

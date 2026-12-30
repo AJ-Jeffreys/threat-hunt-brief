@@ -1,0 +1,17 @@
+{
+  "_comment": "Threat-research RSS feeds (verified live 2026-10-28). weight: added to the keyword score when ranking; Microsoft-ecosystem sources rank highest because the hunts target Defender XDR. kind: 'research' (default; on-topic unless promo/legal) or 'news' (general security news: an article must hit hunt keywords to be kept).",
+  "rss": [
+    {"name": "Microsoft Threat Intelligence", "url": "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/", "weight": 3},
+    {"name": "The DFIR Report", "url": "https://thedfirreport.com/feed/", "weight": 3},
+    {"name": "Red Canary", "url": "https://redcanary.com/blog/feed/", "weight": 2},
+    {"name": "Huntress", "url": "https://www.huntress.com/blog/rss.xml", "weight": 2},
+    {"name": "Unit 42", "url": "https://unit42.paloaltonetworks.com/feed/", "weight": 2},
+    {"name": "Proofpoint Threat Insight", "url": "https://www.proofpoint.com/us/threat-insight-blog.xml", "weight": 2},
+    {"name": "Elastic Security Labs", "url": "https://www.elastic.co/security-labs/rss/feed.xml", "weight": 2},
+    {"name": "Cisco Talos", "url": "https://blog.talosintelligence.com/rss/", "weight": 2},
+    {"name": "SentinelLabs", "url": "https://www.sentinelone.com/labs/feed/", "weight": 1},
+    {"name": "Securelist (Kaspersky)", "url": "https://securelist.com/feed/", "weight": 1},
+    {"name": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/en/rss/feed/", "weight": 1},
+    {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "weight": 1, "kind": "news"}
+  ]
+}

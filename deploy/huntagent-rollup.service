@@ -1,0 +1,18 @@
+# Hunt Agent Friday roll-up — started by huntagent-rollup.timer (or by hand:
+# `systemctl --user start huntagent-rollup.service`).
+
+[Unit]
+Description=Hunt Agent weekly roll-up (recurring gaps, next detection to build)
+Documentation=file:%h/projects/hunt-agent/docs/OPERATIONS.md
+# if Friday's brief is still running (or both fire together after a boot), wait for it
+After=huntagent-daily.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/hunt-agent
+Environment=PYTHONUTF8=1
+Environment=HUNT_SCRIPT=run_rollup.py
+ExecStart=%h/projects/hunt-agent/cron_daily.sh
+TimeoutStartSec=55min
+# the run removes its own Kusto emulator container (huntagent/kusto.py); this covers a run that was killed
+ExecStopPost=-/bin/sh -c 'docker rm -f huntagent-kusto-rollup >/dev/null 2>&1'

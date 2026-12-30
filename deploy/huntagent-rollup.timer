@@ -1,0 +1,14 @@
+# Fridays 10:20, after the daily brief. Persistent: a roll-up missed because
+# the server was off fires once at the next boot (one roll-up per ISO week).
+
+[Unit]
+Description=Hunt Agent weekly roll-up, Fridays 10:20
+Documentation=file:%h/projects/hunt-agent/docs/OPERATIONS.md
+
+[Timer]
+OnCalendar=Fri 10:20
+Persistent=true
+Unit=huntagent-rollup.service
+
+[Install]
+WantedBy=timers.target
