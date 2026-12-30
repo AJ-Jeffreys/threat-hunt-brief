@@ -1,6 +1,6 @@
-# Hunt Brief
+# Threat Hunt Brief
 
-I built Hunt Brief to start each weekday with three threat hunts worth running. It reads fresh threat intel, has Claude pick the three best hunts for Microsoft Defender XDR, writes a KQL query for each one, checks the queries and emails me the result.
+I built Threat Hunt Brief to start each weekday with three threat hunts worth running. It reads fresh threat intel, has Claude pick the three best hunts for Microsoft Defender XDR, writes a KQL query for each one, checks the queries and emails me the result.
 
 **Why it helps a detection engineer.** Turning a new threat report into a hunt takes time, and this does the first draft. Each hunt says what to look for, which tables it reads, likely false positives and what the query can't see. On Fridays it looks back over four weeks of hunts and drafts the one detection to build next.
 

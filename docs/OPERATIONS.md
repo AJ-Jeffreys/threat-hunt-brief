@@ -1,4 +1,4 @@
-# Running Hunt Brief
+# Running Threat Hunt Brief
 
 The operating manual: setup, schedule, secrets, every check and what to tune. For a short introduction see the [README](../README.md).
 
